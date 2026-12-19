@@ -1,0 +1,15 @@
+[package]
+name = "kindguard"
+version = "0.1.0"
+edition = "2021"
+description = "100% free, open-source, zero-cloud Windows + Browser scam kill-chain shield protecting seniors and families from remote-access, fake-refund, and tech-support scams."
+license = "MIT"
+
+# Zero third-party crates for maximum security auditability and zero supply-chain risk.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"

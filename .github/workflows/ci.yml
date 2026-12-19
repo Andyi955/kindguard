@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run zero-dependency Rust unit tests & release build
+        working-directory: daemon
+        run: |
+          cargo test
+          cargo build --release
+      - name: Run live end-to-end kill-chain, PIN, extension & webhook tests
+        run: |
+          pip install pytest
+          pytest -v
+
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify cross-platform Rust unit tests
+        working-directory: daemon
+        run: cargo test
